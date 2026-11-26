@@ -5,9 +5,10 @@
 #define MISO 5
 #define MOSI 6
 #define NSS 7
-#define RST 2
+#define RST 10 //last 2
 #define SCK 4
 #define DIO0 3
 
 void LoRaInit(void);
-void Send
+void LoRaSend(String message);
+const char* LoRaReceive(void);
