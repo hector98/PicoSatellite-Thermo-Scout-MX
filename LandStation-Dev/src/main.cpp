@@ -27,7 +27,6 @@ String wait(){
   }
 
   return msg;
-
 }
 
 void loop() {
@@ -35,18 +34,21 @@ void loop() {
   String response;
 
   if (msg != ""){
-    if(msg == "1"){
+    Serial.println("Mensaje recibido: "+ msg);
+
+    if(msg == "___________________1"){
       digitalWrite(LED, HIGH);
-      response = "1";
+      response = "___________________1";
     } else {
       digitalWrite(LED, LOW);
-      response = "0";
+      response = "___________________0";
     }
 
-    delay(5);
+    delay(1);
     LoRaSend(response);
+  } else {
+    delay(1);
+    Serial.println("Volver a intentar recibir mensaje");
   }
 
-  delay(5);
-  Serial.println("Volver a intentar recibir mensaje");
 }

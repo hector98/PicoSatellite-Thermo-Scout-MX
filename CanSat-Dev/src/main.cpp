@@ -3,16 +3,20 @@
 #include <Arduino.h>
 #include "LoRa_sx1278_mod.h"
 
+#define LED 8
+
 void setup() {
   Serial.begin(115200);
-  delay(10);
+  pinMode(LED, OUTPUT);
+  digitalWrite(LED, HIGH);
+  delay(5);
 
   LoRaInit();
 }
 
 String wait(){
   String msg;
-  int max_time = 2000;
+  int max_time = 500;
 
   while(msg == "" && max_time > 0) {
     msg = LoRaReceive();
@@ -23,23 +27,25 @@ String wait(){
   return msg;
 }
 
-String led_status = "1";
+String led_status = "___________________1";
 
 void loop() {
   LoRaSend(led_status);
-  delay(5);
-  Serial.println("Enviando led_status-> "+led_status);
+  delay(1);
 
   String msg = wait();
 
-  if (msg != ""){
-    Serial.println("Respuesta recibida: " + msg);
 
-    if(msg == "0"){
-      led_status = "1";
+  if (msg != ""){
+
+    if(msg == "___________________0"){
+      led_status = "___________________1";
+      digitalWrite(LED, HIGH);
     } else {
-      led_status = "0";
+      led_status = "___________________0";
+      digitalWrite(LED, LOW);
     }
+
   }
-  delay(333);
+
 }

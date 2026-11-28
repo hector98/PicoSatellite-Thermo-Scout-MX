@@ -5,6 +5,7 @@ import threading
 
 class SerialPort():
     def __init__(self):
+        i = 1
 
 
     def get_list_ports():
@@ -84,16 +85,18 @@ class SerialPort():
                     except:
                         data = raw_bytes.decode('latin-1', errors='ignore')
 
-                    update_widgets = parse_data(data, data_seccion, graphics)
+                    #update_widgets = parse_data(data, data_seccion, graphics)
+                    print(f"datos => {data}")
 
-                time.sleep(0.2)
+                sleep(0.05)
             
             except Exception as e:
                 print(f"Error al leer los datos: {e}")
         
         
     def connect(self, s_serial, data, graphics):
-        port = s_serial.port_combo.get()
+        port = s_serial.port_combo.get().split(" - ")[0]
+        #print(f"puerto serie => {port.split(" - ")[0]}")
         baudrate = 115200
 
         if not port:
@@ -106,11 +109,11 @@ class SerialPort():
             self.receiving_data = True
 
             #Actualizar datos textuales y graficos
-            s_serial.btn_connect.config(state=tk.DISABLED)
+            #s_serial.btn_connect.config(state=tk.DISABLED)
             #s_serial.btn_disconnect.config(state=tk.NORMAL)
-            s_serial.label_serial_status.config(
-                text="Estacion Terrestre: Conectada", 
-                foreground="#50C225")
+            #s_serial.label_serial_status.config(
+            #   text="Estacion Terrestre: Conectada", 
+            #   foreground="#50C225")
 
             # Iniciar Hilo para recibir datos
             hilo = threading.Thread(

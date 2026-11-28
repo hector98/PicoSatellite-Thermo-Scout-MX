@@ -17,9 +17,11 @@ void LoRaInit() {
   LoRa.setSignalBandwidth(125E3); // with of band
   LoRa.setPreambleLength(8);
   LoRa.setTxPower(20); //power
+  LoRa.enableCrc();
+  LoRa.setCodingRate4(5); 
 }
 
-const int LONG_BUFFER = 30;
+const int LONG_BUFFER = 25;
 char bufferLoRa[LONG_BUFFER];
 
 const char* LoRaReceive() {
