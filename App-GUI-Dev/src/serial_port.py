@@ -52,7 +52,6 @@ class SerialPort():
         self.serial_port.write(r.encode('utf-8'))
 
 
-
     def parse_data(self, data, data_seccion, graphics):
         liberar = True if data_seccion.liberar_status else False
         calibrar = True if data_seccion.calibrar else False
@@ -74,6 +73,18 @@ class SerialPort():
         self.response(liberar, calibrar)
 
         
+    def test(data):
+        if data != ".":
+            print(f"Dato recibido => {data}")
+            response = "111"
+        else {
+            print("CanSat desconectado")
+        }
+
+        puerto.write(mensaje.encode("utf-8"))
+
+
+        
         
     def read_serial(self, data_seccion, graphics):
         while self.receiving_data and self.serial_port and self.serial_port.is_open:
@@ -88,7 +99,7 @@ class SerialPort():
                     #update_widgets = parse_data(data, data_seccion, graphics)
                     print(f"datos => {data}")
 
-                sleep(0.05)
+                sleep(0.001)
             
             except Exception as e:
                 print(f"Error al leer los datos: {e}")
