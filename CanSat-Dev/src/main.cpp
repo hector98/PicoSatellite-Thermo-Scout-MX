@@ -2,17 +2,29 @@
 #include <Wire.h>
 #include <Arduino.h>
 #include "LoRa_sx1278_mod.h"
+#include "i2c.h"
+#include "Bme_280_mod.h"
 
-#define LED 8
+Adafruit_BME280 bme;
+
+#define LED 21
+
+bool i2c_state;
+bool bme_280_state;
 
 void setup() {
   Serial.begin(115200);
   pinMode(LED, OUTPUT);
   digitalWrite(LED, HIGH);
+  
   delay(5);
 
-  LoRaInit();
+  i2c_state = i2cInit();
+  bme_280_state = BMEInit();
+
+  //LoRaInit();
 }
+
 
 String wait(){
   String msg;
@@ -29,11 +41,23 @@ String wait(){
 
 String led_status = "___________________1";
 
-void loop() {
-  LoRaSend(led_status);
-  delay(1);
+void succesfull() {}
 
-  String msg = wait();
+
+void loop() {
+
+  //LoRaSend(led_status);
+  delay(400);
+  Serial.println("Temperatura: " + getTemperature());
+  delay(400);
+  Serial.println(getHumidity());
+  delay(400);
+  Serial.println("pressure => " + getPressure());
+  delay(400);
+  Serial.println("Altitud => " + getAltitude());
+
+  //String msg = wait();
+  String msg = "";
 
 
   if (msg != ""){
