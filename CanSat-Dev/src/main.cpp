@@ -4,6 +4,7 @@
 #include "LoRa_sx1278_mod.h"
 #include "i2c.h"
 #include "Bme_280_mod.h"
+#include "mq_sensor.h"
 
 Adafruit_BME280 bme;
 
@@ -55,6 +56,9 @@ void loop() {
   Serial.println("pressure => " + getPressure());
   delay(400);
   Serial.println("Altitud => " + getAltitude());
+  
+  delay(200);
+  Serial.println("PPM Value => " + getPpmCo2());
 
   //String msg = wait();
   String msg = "";
