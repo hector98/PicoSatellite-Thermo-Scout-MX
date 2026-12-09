@@ -7,7 +7,7 @@ bool mqSensorInit(void) {
 String getPpmCo2(void) {
   int adc_value = analogRead(ADC_PIN);
 
-  float ppm_value = (adc_value * 0.415140) + 400;
+  int ppm_value = (adc_value * 0.415140) + 400;
 
-  return String(ppm_value);
+  return "04:" + String(ppm_value);
 }
