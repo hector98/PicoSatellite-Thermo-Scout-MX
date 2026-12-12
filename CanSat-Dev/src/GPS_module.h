@@ -9,3 +9,4 @@ extern TinyGPSPlus gps;
 
 bool GPSInit(void);
 String getLatitude(void);
+String getHdop(void);

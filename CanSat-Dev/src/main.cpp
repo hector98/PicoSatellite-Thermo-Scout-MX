@@ -6,14 +6,17 @@
 #include "Bme_280_mod.h"
 #include "mq_sensor.h"
 #include "set_free.h"
+#include "GPS_module.h"
 
 Adafruit_BME280 bme;
+TinyGPSPlus gps;
 
 #define LED 21
 
 bool i2c_state;
 bool bme_280_state;
 bool set_free_init;
+bool gps_module;
 
 void setup() {
   Serial.begin(115200);
@@ -25,7 +28,10 @@ void setup() {
   i2c_state = i2cInit();
   bme_280_state = BMEInit();
   set_free_init = setFreeInit();
+  gps_module = GPSInit();
 
+  Serial.println("GPS => " + gps_module);
+  delay(5000);
   //LoRaInit();
 }
 
@@ -66,6 +72,12 @@ void loop() {
 
   Serial.println(setFreeCanSat());
   delay(500);
+
+  Serial.println(getLatitude());
+  delay(500);
+
+  Serial.println(getHdop());
+  delay(200);
 
 
   //String msg = wait();
