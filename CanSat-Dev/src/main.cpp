@@ -5,6 +5,7 @@
 #include "i2c.h"
 #include "Bme_280_mod.h"
 #include "mq_sensor.h"
+#include "set_free.h"
 
 Adafruit_BME280 bme;
 
@@ -12,6 +13,7 @@ Adafruit_BME280 bme;
 
 bool i2c_state;
 bool bme_280_state;
+bool set_free_init;
 
 void setup() {
   Serial.begin(115200);
@@ -22,6 +24,7 @@ void setup() {
 
   i2c_state = i2cInit();
   bme_280_state = BMEInit();
+  set_free_init = setFreeInit();
 
   //LoRaInit();
 }
@@ -47,18 +50,23 @@ void succesfull() {}
 
 void loop() {
 
+  Serial.println(rebootSetFree());
   //LoRaSend(led_status);
-  delay(400);
+  delay(100);
   Serial.println("Temperatura: " + getTemperature());
-  delay(400);
+  delay(100);
   Serial.println(getHumidity());
-  delay(400);
+  delay(100);
   Serial.println("pressure => " + getPressure());
-  delay(400);
+  delay(100);
   Serial.println("Altitud => " + getAltitude());
   
-  delay(200);
+  delay(100);
   Serial.println("PPM Value => " + getPpmCo2());
+
+  Serial.println(setFreeCanSat());
+  delay(500);
+
 
   //String msg = wait();
   String msg = "";
